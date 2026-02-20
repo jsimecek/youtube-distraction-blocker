@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Homepage Blocker",
+  "version": "1.0.0",
+  "description": "Blocks the YouTube homepage while allowing all other pages.",
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
