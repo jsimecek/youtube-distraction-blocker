@@ -56,6 +56,12 @@ body:has(#yt-homepage-blocker) {
   overflow: hidden !important;
 }
 
+/* Hide "watch next" videos list on YouTube's video pages */
+#related,
+ytd-watch-next-secondary-results-renderer {
+  display: none !important;
+}
+
 /* Hide "Home" button from YouTube's sidebar (expanded and collapsed) */
 ytd-guide-section-renderer #items > ytd-guide-entry-renderer:has(a[href="/"]),
 ytd-mini-guide-renderer

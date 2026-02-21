@@ -1,10 +1,10 @@
-# youtube-homepage-blocker - 2026
+# youtube-distraction-blocker - 2026
 
-A Chrome extension that blocks the YouTube homepage while allowing all other pages.
+A Chrome extension that blocks YouTube distractions such as the homepage and watch next videos list while allowing all other functionality.
 
 ## Motivation
 
-I use Brave browser's content filters for most similar restrictions, but this was one it does not currently provide. I could just download some existing Chrome extension for this, but that's a potential security risk and with AI making creating your own extensions so easy, I decided to maintain my own for this use case.
+I use Brave browser's content filters for most similar restrictions, but these it does not currently provide. I could just download some existing Chrome extension for this, but that's a potential security risk and with AI making creating your own extensions so easy, I decided to maintain my own for this use case.
 
 ## Disclaimer
 
