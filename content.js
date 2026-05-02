@@ -1,9 +1,14 @@
 "use strict";
 
-const isHomePage = () => window.location.pathname === "/";
+const STORAGE_KEY = "blockedChannels";
+let blockedChannels = [];
+let subscriptionObserver = null;
 
-// At document_start, flag the root element so CSS can hide the page
-// immediately — prevents any flash of YouTube's homepage feed.
+const isHomePage = () => window.location.pathname === "/";
+const isSubscriptionsPage = () =>
+  window.location.pathname === "/feed/subscriptions";
+
+// Applied at document_start before DOM renders to prevent homepage flash
 if (isHomePage()) {
   document.documentElement.classList.add("yt-homepage-blocked");
 }
@@ -38,18 +43,72 @@ const hideBlockPage = () => {
   document.getElementById("yt-homepage-blocker")?.remove();
 };
 
-const update = () => {
-  isHomePage() ? showBlockPage() : hideBlockPage();
+const shouldHideVideo = (item) => {
+  if (blockedChannels.length === 0) return false;
+  const meta = item.querySelector("yt-content-metadata-view-model");
+  if (!meta) return false;
+  return blockedChannels.some((ch) =>
+    meta.textContent.toLowerCase().includes(ch),
+  );
 };
 
-// Once the DOM is ready, mount or clear the overlay
+const filterSubscriptionVideos = () => {
+  document.querySelectorAll("ytd-rich-item-renderer").forEach((item) => {
+    item.style.display = shouldHideVideo(item) ? "none" : "";
+  });
+};
+
+const startSubscriptionObserver = () => {
+  if (subscriptionObserver) return;
+  const target =
+    document.querySelector("ytd-rich-grid-renderer") || document.body;
+  subscriptionObserver = new MutationObserver(filterSubscriptionVideos);
+  subscriptionObserver.observe(target, { childList: true, subtree: true });
+  filterSubscriptionVideos();
+};
+
+const stopSubscriptionObserver = () => {
+  if (!subscriptionObserver) return;
+  subscriptionObserver.disconnect();
+  subscriptionObserver = null;
+};
+
+const loadBlockedChannels = () => {
+  chrome.storage.sync.get(STORAGE_KEY, (result) => {
+    blockedChannels = (result[STORAGE_KEY] || []).map((c) => c.toLowerCase());
+    if (isSubscriptionsPage()) filterSubscriptionVideos();
+  });
+};
+
+chrome.storage.onChanged.addListener((changes) => {
+  if (!changes[STORAGE_KEY]) return;
+  blockedChannels = (changes[STORAGE_KEY].newValue || []).map((c) =>
+    c.toLowerCase(),
+  );
+  if (isSubscriptionsPage()) filterSubscriptionVideos();
+});
+
+const update = () => {
+  if (isHomePage()) {
+    showBlockPage();
+  } else {
+    hideBlockPage();
+  }
+
+  if (isSubscriptionsPage()) {
+    startSubscriptionObserver();
+  } else {
+    stopSubscriptionObserver();
+  }
+};
+
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", update);
 } else {
   update();
 }
 
-// Listen for YouTube's internal SPA navigation event and
-// the browser's popstate (back/forward) to catch every route change
+loadBlockedChannels();
+
 document.addEventListener("yt-navigate-finish", update);
 window.addEventListener("popstate", update);

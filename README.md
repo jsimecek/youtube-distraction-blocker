@@ -20,6 +20,10 @@ This extension will not be uploaded to the Chrome Web Store, because that would 
 
 To update after pulling new changes, return to `chrome://extensions` and click the reload icon on the extension card.
 
+## Blocked Co-creator Channels
+
+Videos on the subscriptions page can be hidden based on co-creator channel names. Click the extension icon to open the popup, then add channel names to the blocklist. Any video that lists a blocked channel name in its metadata will be hidden from `/feed/subscriptions`.
+
 ## License
 
 MIT

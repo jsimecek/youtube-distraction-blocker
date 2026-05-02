@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f7f8;
+        --surface: #ffffff;
+        --text: #1a1a1e;
+        --muted: rgba(26, 26, 30, 0.5);
+        --border: #dadce0;
+        --accent: #1a73e8;
+        --accent-text: #ffffff;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #1e1e22;
+          --surface: #2a2a30;
+          --text: #e8e8ed;
+          --muted: rgba(232, 232, 237, 0.5);
+          --border: #3f3f46;
+          --accent: #8ab4f8;
+          --accent-text: #1e1f24;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        width: 320px;
+        font-family: system-ui, sans-serif;
+        padding: 16px;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      h2 {
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+
+      .input-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      input {
+        flex: 1;
+        padding: 8px;
+        font-size: 14px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--surface);
+        color: var(--text);
+      }
+
+      input::placeholder {
+        color: var(--muted);
+      }
+
+      button:not(.remove) {
+        padding: 8px 14px;
+        font-size: 14px;
+        cursor: pointer;
+        border: none;
+        border-radius: 4px;
+        background: var(--accent);
+        color: var(--accent-text);
+        font-weight: 500;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4px 0;
+        font-size: 14px;
+      }
+
+      li .remove {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        color: var(--text);
+        border-radius: 4px;
+      }
+
+      .empty {
+        font-size: 12px;
+        text-align: center;
+        padding: 10px 0;
+        color: var(--muted);
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Blocked co-creator channels</h2>
+    <div class="input-row">
+      <input id="channel-input" type="text" placeholder="Channel name…" />
+      <button id="add-btn">Add</button>
+    </div>
+    <ul id="channel-list"></ul>
+    <script src="popup.js"></script>
+  </body>
+</html>
