@@ -62,6 +62,13 @@ ytd-watch-next-secondary-results-renderer {
   display: none !important;
 }
 
+/* Hide next-video recommendations inside the video player (end screen + fullscreen grid) */
+.videowall-endscreen,
+.ytp-fullscreen-grid,
+.ytp-fullscreen-grid-buttons-container {
+  display: none !important;
+}
+
 /* Hide "Home" button from YouTube's sidebar (expanded and collapsed) */
 ytd-guide-section-renderer #items > ytd-guide-entry-renderer:has(a[href="/"]),
 ytd-mini-guide-renderer
