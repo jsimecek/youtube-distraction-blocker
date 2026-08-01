@@ -1,4 +1,4 @@
-# youtube-distraction-blocker - 2026
+# YouTube Distraction Blocker
 
 A Chrome extension that blocks YouTube distractions such as the homepage and watch next videos list while allowing all other functionality.
 
@@ -26,4 +26,4 @@ Videos on the subscriptions page can be hidden based on co-creator channel names
 
 ## License
 
-MIT
+MIT, see [LICENSE](LICENSE).
