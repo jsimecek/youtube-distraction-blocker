@@ -12,6 +12,10 @@ const isSubscriptionsPage = () =>
 if (isHomePage()) {
   document.documentElement.classList.add("yt-homepage-blocked");
 }
+document.documentElement.classList.toggle(
+  "yt-subscriptions-page",
+  isSubscriptionsPage(),
+);
 
 const showBlockPage = () => {
   document.documentElement.classList.remove("yt-homepage-blocked");
@@ -89,13 +93,19 @@ chrome.storage.onChanged.addListener((changes) => {
 });
 
 const update = () => {
+  const onSubscriptionsPage = isSubscriptionsPage();
+  document.documentElement.classList.toggle(
+    "yt-subscriptions-page",
+    onSubscriptionsPage,
+  );
+
   if (isHomePage()) {
     showBlockPage();
   } else {
     hideBlockPage();
   }
 
-  if (isSubscriptionsPage()) {
+  if (onSubscriptionsPage) {
     startSubscriptionObserver();
   } else {
     stopSubscriptionObserver();

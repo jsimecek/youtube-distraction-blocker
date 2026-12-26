@@ -76,3 +76,35 @@ ytd-mini-guide-renderer
   > ytd-mini-guide-entry-renderer:has(a[href="/"]) {
   display: none !important;
 }
+
+/* Hide the Most relevant shelf and its Show more button on Subscriptions. */
+.yt-subscriptions-page ytd-rich-shelf-renderer:has(div#dismissible) {
+  display: none !important;
+}
+
+/* Hide Shorts links and their sidebar entries or shelves. */
+a:is(
+  [aria-label="Shorts" i],
+  [href="/shorts"],
+  [href^="/shorts/"],
+  [href^="/shorts?"],
+  [href^="/shorts#"],
+  [href="https://www.youtube.com/shorts"],
+  [href^="https://www.youtube.com/shorts/"],
+  [href^="https://www.youtube.com/shorts?"],
+  [href^="https://www.youtube.com/shorts#"],
+  [href="https://youtube.com/shorts"],
+  [href^="https://youtube.com/shorts/"],
+  [href^="https://youtube.com/shorts?"],
+  [href^="https://youtube.com/shorts#"]
+) {
+  display: none !important;
+
+  :is(
+    ytd-guide-entry-renderer,
+    ytd-mini-guide-entry-renderer,
+    ytd-rich-shelf-renderer
+  ):has(&) {
+    display: none !important;
+  }
+}
